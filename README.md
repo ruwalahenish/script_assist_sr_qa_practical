@@ -101,7 +101,9 @@ docs/         TRIAGE.md, RELIABILITY.md, AI_USAGE.md
 - npm dependencies are cached through `actions/setup-node`; Playwright browsers are cached by lockfile hash.
 - The HTML report is always uploaded; traces and screenshots are uploaded when a run fails.
 
-Successful run: _link added after the first green run (see below)._
+Successful run (smoke suite on push to `main`, report artifact uploaded): https://github.com/ruwalahenish/script_assist_sr_qa_practical/actions/runs/45946555209
+
+The nightly full-suite path and the pull-request trigger use the same job with a different `SUITE` value. They are configured but were not exercised in that run, so trigger "Run workflow" with `suite: all` (or open a PR) to see them.
 
 ## What I left out, and what I would do with more time
 
