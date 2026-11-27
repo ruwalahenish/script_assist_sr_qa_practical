@@ -1,0 +1,75 @@
+name: Playwright
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # nightly, 02:00 UTC: full suite
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'smoke or all'
+        type: choice
+        options: [smoke, all]
+        default: smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Nightly runs (and manual runs that ask for "all") execute everything; PR/push runs smoke only.
+      # (An empty string is falsy in expressions, hence the explicit smoke/all values.)
+      SUITE: ${{ (github.event_name == 'schedule' || inputs.suite == 'all') && 'all' || 'smoke' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm # dependency cache keyed on package-lock.json
+
+      - run: npm ci
+
+      - name: Cache Playwright browsers
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium
+
+      # The values in .env.example are the apps' public demo credentials, not secrets.
+      # Real secrets would come from GitHub Secrets via the env: block instead.
+      - name: Create .env
+        run: cp .env.example .env
+
+      - name: Run tests
+        run: |
+          if [ "$SUITE" = "smoke" ]; then npx playwright test --grep @smoke; else npx playwright test; fi
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload failure artifacts (traces, screenshots)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 14
