@@ -1,0 +1,12 @@
+node_modules/
+.env
+.auth/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.log
+
+# Assignment materials (not part of the deliverable)
+task_mail.png
+sr-automation-engineer-assignment.pdf

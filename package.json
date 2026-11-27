@@ -1,0 +1,38 @@
+{
+  "name": "script-assist-qa-assignment",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript framework: Sauce Demo UI, Restful-Booker API, TodoMVC",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=*-ui",
+    "test:api": "playwright test --project=*-api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:todomvc": "cross-env APP=todomvc playwright test",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
