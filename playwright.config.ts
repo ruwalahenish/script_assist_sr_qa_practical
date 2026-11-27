@@ -16,7 +16,14 @@ function toProject(app: AppConfig): Project {
       use: { baseURL: app.baseURL },
     };
   }
-  return { ...base, use: { ...devices['Desktop Chrome'], baseURL: app.baseURL } };
+  return {
+    ...base,
+    use: {
+      ...devices['Desktop Chrome'],
+      baseURL: app.baseURL,
+      ...(app.testIdAttribute && { testIdAttribute: app.testIdAttribute }),
+    },
+  };
 }
 
 export default defineConfig({

@@ -8,6 +8,8 @@ export interface AppConfig {
   readonly id: string;
   readonly kind: AppKind;
   readonly baseURL: string;
+  /** Attribute used by getByTestId() for this app (Sauce Demo uses data-test). */
+  readonly testIdAttribute?: string;
   /** Globs (relative to ./tests) that belong to this app. */
   readonly testMatch: readonly string[];
   /** Named roles (UI apps with login). Value = username; the password comes from env. */
@@ -20,6 +22,7 @@ export const saucedemo = {
   id: 'saucedemo',
   kind: 'ui',
   baseURL: env.SAUCEDEMO_BASE_URL,
+  testIdAttribute: 'data-test',
   // triage/ holds the corrected spec from Part 6, which targets Sauce Demo.
   testMatch: ['saucedemo/**/*.spec.ts', 'triage/**/*.spec.ts'],
   roles: {

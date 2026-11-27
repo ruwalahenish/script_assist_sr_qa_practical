@@ -14,7 +14,7 @@
       "@config/*": ["./src/config/*"],
       "@pages/*": ["./src/pages/*"],
       "@api/*": ["./src/api/*"],
-      "@fixtures": ["./src/fixtures/index.ts"],
+      "@fixtures/*": ["./src/fixtures/*"],
       "@data/*": ["./src/data/*"],
       "@utils/*": ["./src/utils/*"]
     }
