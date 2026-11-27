@@ -5,7 +5,6 @@ dotenv.config({ quiet: true });
 
 /**
  * Single place where process.env is read and validated.
- * Fails fast with a readable message instead of a cryptic "undefined" deep inside a test.
  */
 const envSchema = z.object({
   SAUCEDEMO_BASE_URL: z.url(),

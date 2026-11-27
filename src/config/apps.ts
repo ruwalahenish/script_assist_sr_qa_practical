@@ -23,7 +23,6 @@ export const saucedemo = {
   kind: 'ui',
   baseURL: env.SAUCEDEMO_BASE_URL,
   testIdAttribute: 'data-test',
-  // triage/ holds the corrected spec from Part 6, which targets Sauce Demo.
   testMatch: ['saucedemo/**/*.spec.ts', 'triage/**/*.spec.ts'],
   roles: {
     standard: 'standard_user',
@@ -52,7 +51,7 @@ export const booker = {
   tags: ['@smoke', '@regression'],
 } as const satisfies AppConfig;
 
-/** Registry: to onboard a new app, define it above and add it here (see README). */
+/** Registry: to onboard a new app, define it above and add it here. */
 export const APPS: readonly AppConfig[] = [saucedemo, todomvc, booker];
 
 /** Resolves `APP=<id>`; unset means "all apps". Unknown ids fail loudly. */
